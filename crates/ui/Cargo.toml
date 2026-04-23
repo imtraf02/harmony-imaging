@@ -1,0 +1,12 @@
+[package]
+name = "ui"
+description = "egui-based UI panel for Harmony RAW"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core.workspace = true
+
+egui.workspace = true
+log.workspace = true
+rfd = "0.17.2"

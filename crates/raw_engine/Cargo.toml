@@ -1,0 +1,16 @@
+[package]
+name = "raw_engine"
+description = "RAW image decoding pipeline for Harmony RAW (LibRaw bindings placeholder)"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+core.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+log.workspace = true
+image.workspace = true
+rsraw = "0.1.1"
+
+# Future: uncomment when LibRaw bindings are ready
+# libraw-sys = "0.1"

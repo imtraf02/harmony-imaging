@@ -1,0 +1,65 @@
+# Harmony RAW - GPU-first RAW photo editor
+# Modular workspace inspired by Zed Editor architecture.
+# Each crate owns a single responsibility. No WebView, no Tauri.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/app",
+    "crates/renderer",
+    "crates/ui",
+    "crates/raw_engine",
+    "crates/core",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Harmony RAW Contributors"]
+license = "MIT OR Apache-2.0"
+
+# Shared dependency versions — pin once, use everywhere via workspace = true
+[workspace.dependencies]
+# Windowing & event loop
+winit = { version = "0.29", features = ["rwh_06"] }
+
+# GPU abstraction layer (Vulkan / Metal / DX12 / WebGPU)
+wgpu = { version = "0.19", features = ["wgsl"] }
+
+# Immediate-mode GUI, rendered via wgpu backend
+egui = "0.26"
+egui-wgpu = "0.26"
+egui-winit = "0.26"
+
+# Math / linear algebra for transforms
+glam = "0.25"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Error handling — anyhow for applications, thiserror for libraries
+anyhow = "1"
+thiserror = "1"
+
+# Async runtime (used sparingly — GPU work is synchronous)
+pollster = "0.3"
+
+# Bytemuck for safe GPU buffer casting
+bytemuck = { version = "1", features = ["derive"] }
+
+# Image loading for test textures
+image = { version = "0.24", default-features = false, features = ["png", "jpeg"] }
+
+# Internal crates
+core = { path = "crates/core" }
+renderer = { path = "crates/renderer" }
+ui = { path = "crates/ui" }
+raw_engine = { path = "crates/raw_engine" }
+
+[profile.dev]
+opt-level = 1          # faster compile, still debuggable
+
+[profile.release]
+opt-level = 3
+lto = "thin"

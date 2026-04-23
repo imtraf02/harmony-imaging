@@ -1,0 +1,26 @@
+[package]
+name = "app"
+description = "Harmony RAW — main application binary"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "harmony"
+path = "src/main.rs"
+
+[dependencies]
+core.workspace = true
+renderer.workspace = true
+ui.workspace = true
+raw_engine.workspace = true
+
+wgpu.workspace = true
+winit.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+glam.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+pollster.workspace = true

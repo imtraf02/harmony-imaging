@@ -1,0 +1,11 @@
+[package]
+name = "core"
+description = "Shared types, state, and error definitions for Harmony RAW"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+wgpu.workspace = true

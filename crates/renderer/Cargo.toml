@@ -1,0 +1,20 @@
+[package]
+name = "renderer"
+description = "wgpu GPU renderer for Harmony RAW"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+harmony_core = { path = "../core", package = "core" }
+
+wgpu.workspace = true
+winit.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+pollster.workspace = true
+anyhow.workspace = true
+log.workspace = true
+
+[build-dependencies]
+# nothing yet — shader embedding could use build.rs in the future
